@@ -345,3 +345,71 @@ print(LowerProcessor(domains).process())
 （1）三个子类都重写了父类的 process() 方法； \
 （2）同一个方法，却能有不同的效果，也就是多态； \
 （3）大写的子类的 process() 方法中，使用 set() 对列表进行了一个去重操作。
+
+# 6. 魔术方法
+
+魔术方法的作用就是能让自定义的对象能够像 Python 内置类型（例如 list、str、dict）一样，使用一些内置操作。 \
+魔术方法和普通方法有个明显区别，就是魔术方法的命名中左右两边有双下划线，常用的魔术方法如下：
+
+| 魔术方法           | 作用                 | 对应操作             |
+|--------------------|----------------------|----------------------|
+| \_\_init\_\_()     | 初始化对象           | Student()            |
+| \_\_del\_\_()      | 对象销毁时调用       | 对象被回收时         |
+| \_\_str\_\_()      | 定义用户友好的字符串 | str(obj)、print(obj) |
+| \_\_repr\_\_()     | 定义开发者表示形式   | repr(obj)            |
+| \_\_len\_\_()      | 定义对象长度         | len(obj)             |
+| \_\_eq\_\_()       | 定义相等比较         | obj1 == obj2         |
+| \_\_lt\_\_()       | 定义小于比较         | obj1 < obj2          |
+| \_\_add\_\_()      | 定义加法             | obj1 + obj2          |
+| \_\_sub\_\_()      | 定义减法             | obj1 - obj2          |
+| \_\_mul\_\_()      | 定义乘法             | obj1 * obj2          |
+| \_\_getitem\_\_()  | 获取元素             | obj[key]             |
+| \_\_setitem\_\_()  | 设置元素             | obj[key] = value     |
+| \_\_contains\_\_() | 判断成员             | value in obj         |
+| \_\_iter\_\_()     | 定义迭代器           | iter(obj)            |
+| \_\_next\_\_()     | 获取下一个元素       | next(obj)            |
+| \_\_enter\_\_()    | 进入上下文管理器     | with                 |
+| \_\_exit\_\_()     | 退出上下文管理器     | with                 |
+
+**举个例子**
+```python
+class DomainList:
+    def __init__(self, domains):
+        self.domains = domains
+
+    def __str__(self):
+        return f"当前共有 {len(self.domains)} 个域名"
+
+    def __len__(self):
+        return len(self.domains)
+
+    def __getitem__(self, index):
+        return self.domains[index]
+
+    def __contains__(self, domain):
+        return domain in self.domains
+
+
+domains = DomainList([
+    "google.com",
+    "github.com",
+    "python.org"
+])
+
+print(domains)
+print(len(domains))
+print(domains[0])
+print("github.com" in domains)
+```
+
+运行结果：
+
+```python
+当前共有 3 个域名
+3
+google.com
+True
+```
+
+解释： \
+可以看到，使用了魔术方法后，不需要显式调用对象的方法就能使用内置方法，一般要使用内置方法的话，是要 obj.len() 这样的形式调用，但有了魔术方法就能让对象像 python 内置类型一样被使用。
