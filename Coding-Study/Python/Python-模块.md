@@ -51,7 +51,7 @@ Holle world!
 
 ## 2.2 from 模块名/文件名 import 函数/变量/类
 
-1. 可以从模块中一次性导入多个，用逗号分隔即可；
+1. 可以从模块中一次性导入多个，用逗号分隔即可。
 2. 如果使用 ``` from 模块名 import * ```，要注意一下几点：
 > 1. 要是变量/类/函数的名字中以下划线 ``` _ ``` 开头，是无法导入的，只能通过 ``` from 模块名 import _name ``` 这样显示导入才行。
 > 2. 要是模块里面使用了 ```__all__ = ["变量", "类", "函数"]``` 指定了默认传入的内容，那直接 ``` from 模块名 import * ``` 时只会导入默认的内容。
@@ -70,12 +70,15 @@ number = 100
 # main.py
 
 from calculate import number
+import calculate
 
 print(number)
 
 number = 200
 
 print(number)
+
+print(calculate.number)
 ```
 
 > 运行结果
@@ -83,5 +86,42 @@ print(number)
 ```python
 100
 200
+100
 ```
 
+解释： \
+可以看到，修改 number 变量里面的数值后，实际上并没有修改掉模块里面的变量值，这其实就是在 main.py 里面重新定义了一个 number 变量，将200赋值给了新变量而已。
+
+4. 模块里面的变量无法修改，但可以修改模块里面的列表和字典：
+
+> 假设 calculate.py 文件定义了一个列表
+```python
+# calculate.py
+
+numbers = [1, 2, 3]
+```
+
+> 在 main.py 里面对这个列表进行一个修改
+```python
+# main.py
+
+from calculate import numbers
+import calculate
+
+numbers.append(4)
+
+print(numbers)
+print(calculate.numbers)
+```
+
+> 运行结果
+
+```python
+[1, 2, 3, 4]
+[1, 2, 3, 4]
+```
+
+解释： \
+这里之所以可以修改成功，因为代码运行时，calculate.py 里面的 numbers 列表和 main.py 里面的 numbers 都指向了同一个内存。
+
+--------------------------------
